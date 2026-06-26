@@ -1,88 +1,96 @@
 # Pango Vehicle Marketplace
 
-![Demo Flow](./docs/screenshots/demo-flow.png)
-![Vehicle Valuation](./docs/screenshots/valuation.png)
-![Marketplace](./docs/screenshots/market.png)
+**Site:** https://aviavi16.github.io/pango-vehicle-marketplace/
+
+## Screenshots
+
+### Screenshot
+
+<p>
+  <img src="./docs/screenshots/demo-flow.png" alt="Demo Flow" width="180" />
+  <img src="./docs/screenshots/valuation.png" alt="Vehicle Valuation" width="180" />
+  <img src="./docs/screenshots/market.png" alt="Marketplace" width="180" />
+</p>
 
 Static hackathon proof of concept for a new Pango tab that lets a user inspect a vehicle valuation, publish a car for sale, and browse a marketplace.
 
-## למה זה מתאים ל-Pango
+## Why It Fits Pango
 
-- מרגיש כמו טאב חדש בתוך האפליקציה
-- בנוי ב-RTL ובשפה ויזואלית של Pango
-- מסלול קצר וברור: הערכת רכב, פרסום, שיטוט במרקט, פנייה למוכר
-- אין backend, אין auth, אין database, ואין API בתשלום
+- Feels like a new tab inside the app
+- Uses the same RTL, card-based visual language as the reference screens
+- Keeps the journey short: valuation, publish, browse, contact
+- No backend, no auth, no database, and no paid APIs
 
-## מה יש באפליקציה
+## What’s in the App
 
-- מסך `הרכבים שלי` עם רכב שמור ונתוני רכב
-- מסך `שווי רכב` עם הערכת שווי של `₪58,200`
-- מסך יצירת מודעה עם פרטים שמולאו מראש ושמירה ל-`localStorage`
-- מסך `מרקט` עם 8 רכבי דמו, חיפוש וסינון
-- מסך פרטי מודעה עם השוואה לשווי Pango ו-`Contact` mock
-- `Demo Flow` שמציג את המסלול כולו למצגת של 2-3 דקות
+- `My vehicles` screen with a saved vehicle and vehicle data
+- `Vehicle valuation` screen with an estimated value of `₪58,200`
+- Listing creation flow with prefilled details and `localStorage` persistence
+- `Marketplace` screen with 8 demo cars, search, and filters
+- Listing details screen with a Pango valuation comparison and mock contact flow
+- `Demo Flow` screen for a 2-3 minute presentation
 
-## טכנולוגיה
+## Tech Stack
 
 - Vite
 - React
 - TypeScript
 - Vitest
 
-## הרצה מקומית
+## Local Setup
 
 ```bash
 npm install
 npm run dev
 ```
 
-## בנייה
+## Build
 
 ```bash
 npm run build
 ```
 
-## בדיקות
+## Tests
 
 ```bash
 npm run test
 ```
 
-## דיפלוי ל-GitHub Pages
+## GitHub Pages Deployment
 
-הפרויקט מוכן לדיפלוי סטטי דרך GitHub Actions.
+This project is configured for static deployment through GitHub Actions.
 
-- workflow נמצא ב-[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)
-- ה-`base` של Vite מוגדר ב-[`vite.config.ts`](vite.config.ts) ל-`/pango-vehicle-marketplace/`
-- אם שם הריפו משתנה, צריך לעדכן גם את ה-`base`
+- Workflow: [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)
+- Vite base path: [`vite.config.ts`](vite.config.ts) is set to `/pango-vehicle-marketplace/`
+- If the repository name changes, update the Vite `base` path too
 
-כדי להפעיל דיפלוי:
+Deployment steps:
 
-1. להעלות את הקוד ל-`main`
-2. להפעיל GitHub Pages דרך Actions
-3. לתת ל-workflow לרוץ
+1. Push to `main`
+2. Enable GitHub Pages in the repository settings if it is not already enabled
+3. Let the GitHub Actions workflow build and deploy the site
 
-## פיצ'רים שמוכנים להמשך
+## Future Integration Points
 
-- נתוני רכב אמיתיים
-- שירות הערכת שווי אמיתי
-- העלאת תמונות אמיתית
-- זהות משתמש
-- טיפול אמיתי בפנייה למוכר
-- אנליטיקה
-- בדיקות משפטיות ורגולטוריות
+- Real vehicle data
+- Real valuation service
+- Real image upload
+- User identity
+- Seller contact handling
+- Analytics
+- Legal and compliance checks
 
-## דמו מומלץ
+## Recommended Demo Flow
 
-1. `הרכבים שלי`
-2. `בדיקת שווי רכב`
-3. `פרסום את הרכב למכירה`
-4. `מרקט`
-5. פתיחת מודעה
-6. `צור קשר`
+1. `My vehicles`
+2. `Vehicle valuation`
+3. `Publish my car`
+4. `Marketplace`
+5. Open a listing
+6. `Contact seller`
 
-## הערות
+## Notes
 
-- נתוני הדמו נמצאים ב-[`src/data/mockData.ts`](src/data/mockData.ts)
-- מודעות חדשות נשמרות רק ב-`localStorage` של הדפדפן
-- הניווט מבוסס hash כדי לעבוד טוב עם GitHub Pages
+- Demo listings live in [`src/data/mockData.ts`](src/data/mockData.ts)
+- New listings persist only in browser `localStorage`
+- Navigation uses hash routing so the app works well on GitHub Pages
